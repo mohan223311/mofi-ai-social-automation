@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOFI AI — Content Calendar (Preview)</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #121a2b;
+    --panel-border: #223055;
+    --text: #eef2ff;
+    --muted: #94a3c4;
+    --blue: #3b82f6;
+    --violet: #8b5cf6;
+    --amber: #f59e0b;
+    --green: #10b981;
+    --pink: #ec4899;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 20% -10%, #16213e 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 32px 24px 60px;
+  }
+  header {
+    max-width: 1180px;
+    margin: 0 auto 28px;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--amber);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 28px;
+    margin: 0 0 6px;
+    background: linear-gradient(90deg, #ffffff, #b9c6ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 760px;
+    line-height: 1.5;
+  }
+  .badge-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+  .weeknote {
+    max-width: 1180px;
+    margin: 0 auto 12px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .grid {
+    max-width: 1180px;
+    margin: 0 auto 30px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+  }
+  .day {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    padding: 14px;
+    min-height: 176px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .day::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent, var(--blue));
+  }
+  .date-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .date {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .dow {
+    font-size: 10.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .pillar-tag {
+    align-self: flex-start;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: #0b1220;
+    background: var(--accent, var(--blue));
+  }
+  .topic {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #dbe3ff;
+    flex-grow: 1;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    color: var(--muted);
+    border-top: 1px solid var(--panel-border);
+    padding-top: 8px;
+  }
+  .platforms { display: flex; gap: 5px; }
+  .plat {
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800;
+  }
+  .plat.fb { background: #1877f2; color: #fff; }
+  .plat.ig { background: linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4); color: #fff; }
+  .track { font-weight: 700; }
+
+  footer {
+    max-width: 1180px;
+    margin: 30px auto 0;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  footer b { color: var(--text); }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">MOFI AI &middot; Preview Only &middot; Not Connected to Live Posting</div>
+  <h1>Content Calendar — Next 2 Weeks</h1>
+  <div class="sub">
+    A visual plan of what would post daily to Facebook &amp; Instagram, based on the MOFI AI brand guide's
+    content pillar mix (Practical Tips, Case Studies, Thought Leadership, Direct CTA, Educational Explainers).
+    This view is for planning/approval only — nothing here is scheduled or posted automatically yet.
+  </div>
+  <div class="badge-row">
+    <span class="legend"><span class="dot" style="background:var(--blue)"></span>Practical Tips</span>
+    <span class="legend"><span class="dot" style="background:var(--violet)"></span>Case Study</span>
+    <span class="legend"><span class="dot" style="background:var(--pink)"></span>Thought Leadership</span>
+    <span class="legend"><span class="dot" style="background:var(--amber)"></span>Direct CTA</span>
+    <span class="legend"><span class="dot" style="background:var(--green)"></span>Educational Explainer</span>
+  </div>
+</header>
+
+<div class="weeknote">Week 1 &middot; Aug 21 – Aug 27, 2026</div>
+<div class="grid" id="week1"></div>
+
+<div class="weeknote">Week 2 &middot; Aug 28 – Sep 3, 2026</div>
+<div class="grid" id="week2"></div>
+
+<footer>
+  <b>How to read this:</b> Track A = existing MOFI AI Telugu-language video host (educational Reels).
+  Track B = new corporate graphic identity (no fixed character) for lead-gen posts. Both platforms
+  (Facebook + Instagram) receive the same core content daily, captioned in English regardless of track.
+  <br><br>
+  This is a static mockup for review — see the accompanying message for what's needed to turn this into
+  a live, automatically-posting calendar.
+</footer>
+
+<script>
+const colors = {
+  "Practical Tips": "var(--blue)",
+  "Case Study": "var(--violet)",
+  "Thought Leadership": "var(--pink)",
+  "Direct CTA": "var(--amber)",
+  "Educational": "var(--green)"
+};
+
+const week1 = [
+  { date: "Aug 21", dow: "Fri", pillar: "Practical Tips", track: "A", format: "Reel (Telugu)", topic: "3 AI tools every business owner should try this week" },
+  { date: "Aug 22", dow: "Sat", pillar: "Direct CTA", track: "B", format: "Graphic", topic: "Book a free AI readiness demo — see where you stand in 20 min" },
+  { date: "Aug 23", dow: "Sun", pillar: "Educational", track: "A", format: "Reel (Telugu)", topic: "What is an AI Agent? (10-sec explainer)" },
+  { date: "Aug 24", dow: "Mon", pillar: "Practical Tips", track: "B", format: "Carousel", topic: "5-minute AI audit checklist for your business" },
+  { date: "Aug 25", dow: "Tue", pillar: "Case Study", track: "B", format: "Graphic", topic: "How a local retailer saved 10 hrs/week with AI" },
+  { date: "Aug 26", dow: "Wed", pillar: "Practical Tips", track: "A", format: "Reel (Telugu)", topic: "Prompt tip: get sharper answers out of ChatGPT" },
+  { date: "Aug 27", dow: "Thu", pillar: "Thought Leadership", track: "B", format: "Quote card", topic: "Why 2026 is the tipping point for AI adoption in India" },
+];
+
+const week2 = [
+  { date: "Aug 28", dow: "Fri", pillar: "Practical Tips", track: "B", format: "Carousel", topic: "Automate your weekly reports with AI in under an hour" },
+  { date: "Aug 29", dow: "Sat", pillar: "Direct CTA", track: "B", format: "Graphic", topic: "Still Googling AI tips? Book a demo instead" },
+  { date: "Aug 30", dow: "Sun", pillar: "Case Study", track: "A", format: "Reel (Telugu)", topic: "Client story: AI consulting ROI in 30 days" },
+  { date: "Aug 31", dow: "Mon", pillar: "Practical Tips", track: "B", format: "Graphic", topic: "3 AI mistakes business owners keep making" },
+  { date: "Sep 1", dow: "Tue", pillar: "Educational", track: "A", format: "Reel (Telugu)", topic: "What is Machine Learning, really?" },
+  { date: "Sep 2", dow: "Wed", pillar: "Thought Leadership", track: "B", format: "Quote card", topic: "AI consulting vs. AI training — what's right for you?" },
+  { date: "Sep 3", dow: "Thu", pillar: "Practical Tips", track: "A", format: "Reel (Telugu)", topic: "AI tool of the week for working professionals" },
+];
+
+function render(id, days) {
+  const el = document.getElementById(id);
+  el.innerHTML = days.map(d => `
+    <div class="day" style="--accent:${colors[d.pillar]}">
+      <div class="date-row">
+        <span class="date">${d.date}</span>
+        <span class="dow">${d.dow}</span>
+      </div>
+      <span class="pillar-tag" style="background:${colors[d.pillar]}">${d.pillar}</span>
+      <div class="topic">${d.topic}</div>
+      <div class="meta">
+        <div class="platforms">
+          <div class="plat fb">f</div>
+          <div class="plat ig">IG</div>
+        </div>
+        <span class="track">Track ${d.track} · ${d.format}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+render("week1", week1);
+render("week2", week2);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOFI AI — Content Automation Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">MOFI<span class="accent">AI</span></span>
+    <span class="brand-sub">Social Content Automation — Dashboard</span>
+  </div>
+  <div class="status-pill" id="connStatus">
+    <span class="dot-live"></span> Live: fal.ai + Upload-Post connected
+  </div>
+</header>
+
+<main>
+
+  <section class="intro">
+    <div class="eyebrow">Day-wise content planning</div>
+    <h1>Plan, generate &amp; publish — one row per day</h1>
+    <p class="sub">
+      Each day needs two images and one video. Type the topic for each, hit <b>Generate</b> to
+      queue creation with fal.ai. Day 1 has already been generated — press <b>Post</b> on that card
+      to actually publish it to Instagram &amp; LinkedIn via Upload-Post.
+    </p>
+  </section>
+
+  <section class="grid" id="dayGrid"></section>
+
+  <section class="schedule-section">
+    <div class="eyebrow">Scheduling (preview)</div>
+    <h2>Pick when each day goes live</h2>
+    <p class="sub">Visual only for this demo — nothing here is saved or triggers a real schedule yet.</p>
+
+    <div class="calendar-wrap">
+      <div class="calendar-header">
+        <span id="calMonthLabel">August 2026</span>
+        <div class="default-time">
+          <label for="defaultTime">Default post time</label>
+          <input type="time" id="defaultTime" value="09:00">
+        </div>
+      </div>
+      <div class="calendar-dow">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

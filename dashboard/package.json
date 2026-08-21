@@ -1,0 +1,13 @@
+{
+  "name": "mofi-ai-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MOFI AI social content dashboard demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
